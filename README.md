@@ -4,12 +4,13 @@ A home for standalone utilities, one-off scripts, and diagnostic tools that are 
 
 ## Repository Structure
 
-Scripts are organized into subdirectories by platform or domain:
+Scripts live at the repository root or in subdirectories by platform or domain:
 
 ```text
 meta/
-└── apple/
-    └── ios_enumerate.py
+├── apple/
+│   └── ios_enumerate.py
+└── whoslive.py
 ```
 
 ### `ios_enumerate.py`
@@ -29,3 +30,19 @@ python3 apple/ios_enumerate.py --help
 
 - **Output Trusted**: `/tmp/iphone_<UDID_info.json>`
 - **Output Untrusted**: `/tmp/iphone_<UDID_untrusted_info.json>`
+
+### `whoslive.py`
+
+A zero-dependency command-line utility that queries Twitch to display live tracked streamers alongside the top English streams in a category (defaulting to Path of Exile 2, capped at 5 streams per category with tracked streamers prioritized), outputting ready-to-run `streamlink` commands.
+
+```sh
+# Default check (Path of Exile 2 + tracked streamers)
+python3 whoslive.py
+
+# Check another category (shorthand aliases like poe, poe2, d4, le, jc, or any Twitch game name)
+python3 whoslive.py -c poe
+python3 whoslive.py -c "just chatting"
+
+# View full documentation and options
+python3 whoslive.py --help
+```
