@@ -33,7 +33,7 @@ python3 apple/ios_enumerate.py --help
 
 ### `whoslive.py`
 
-A zero-dependency command-line utility that queries Twitch to display live tracked streamers alongside the top English streams in a category (defaulting to Path of Exile 2, capped at 5 streams per category with tracked streamers prioritized), outputting ready-to-run `streamlink` commands.
+A command-line utility that queries Twitch to display live streamers (defaulting to Path of Exile 2).
 
 ```sh
 # Default check (Path of Exile 2 + tracked streamers)
